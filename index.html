@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovBank — Online Banking</title>
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="login-screen" class="screen active">
+    <div class="login-card">
+      <div class="bank-logo">
+        <span class="logo-icon">N</span>
+        <span class="logo-name">NovBank</span>
+      </div>
+      <h2>Sign In</h2>
+      <p class="subtitle">Welcome back. Please enter your credentials.</p>
+      <div class="field">
+        <label>Username</label>
+        <input id="login-user" type="text" placeholder="e.g. john_doe" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input id="login-pass" type="password" placeholder="••••••••" />
+      </div>
+      <p id="login-error" class="error-msg hidden"></p>
+      <button id="login-btn" class="btn primary full">Sign In</button>
+      <p class="hint">Demo credentials: <strong>john_doe</strong> / <strong>password123</strong></p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard-screen" class="screen">
+
+    <!-- SIDEBAR -->
+    <nav id="sidebar">
+      <div class="bank-logo">
+        <span class="logo-icon">N</span>
+        <span class="logo-name">NovBank</span>
+      </div>
+      <ul class="nav-links">
+        <li><button class="nav-btn active" data-panel="panel-overview">Overview</button></li>
+        <li><button class="nav-btn" data-panel="panel-deposit">Deposit</button></li>
+        <li><button class="nav-btn" data-panel="panel-withdraw">Withdraw</button></li>
+        <li><button class="nav-btn" data-panel="panel-transfer">Transfer</button></li>
+        <li><button class="nav-btn" data-panel="panel-history">History</button></li>
+      </ul>
+      <button id="logout-btn" class="btn ghost">Sign Out</button>
+    </nav>
+
+    <!-- MAIN -->
+    <main id="main-content">
+
+      <!-- OVERVIEW -->
+      <div id="panel-overview" class="panel active">
+        <h1>Good day, <span id="greeting-name"></span></h1>
+        <p class="panel-sub">Here's a snapshot of your accounts.</p>
+        <div class="account-cards">
+          <div class="account-card checking">
+            <div class="card-label">Checking Account</div>
+            <div class="card-balance" id="checking-balance">$0.00</div>
+            <div class="card-number">•••• •••• 4821</div>
+          </div>
+          <div class="account-card savings">
+            <div class="card-label">Savings Account</div>
+            <div class="card-balance" id="savings-balance">$0.00</div>
+            <div class="card-number">•••• •••• 9034</div>
+          </div>
+        </div>
+        <div class="recent-section">
+          <h3>Recent Transactions</h3>
+          <ul id="recent-list" class="tx-list"></ul>
+        </div>
+      </div>
+
+      <!-- DEPOSIT -->
+      <div id="panel-deposit" class="panel">
+        <h1>Deposit Funds</h1>
+        <p class="panel-sub">Add money to one of your accounts.</p>
+        <div class="form-card">
+          <div class="field">
+            <label>Account</label>
+            <select id="deposit-account">
+              <option value="checking">Checking — •••• 4821</option>
+              <option value="savings">Savings — •••• 9034</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Amount ($)</label>
+            <input id="deposit-amount" type="number" min="0.01" step="0.01" placeholder="0.00" />
+          </div>
+          <p id="deposit-msg" class="status-msg hidden"></p>
+          <button id="deposit-btn" class="btn primary">Deposit</button>
+        </div>
+      </div>
+
+      <!-- WITHDRAW -->
+      <div id="panel-withdraw" class="panel">
+        <h1>Withdraw Funds</h1>
+        <p class="panel-sub">Take money from one of your accounts.</p>
+        <div class="form-card">
+          <div class="field">
+            <label>Account</label>
+            <select id="withdraw-account">
+              <option value="checking">Checking — •••• 4821</option>
+              <option value="savings">Savings — •••• 9034</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Amount ($)</label>
+            <input id="withdraw-amount" type="number" min="0.01" step="0.01" placeholder="0.00" />
+          </div>
+          <p id="withdraw-msg" class="status-msg hidden"></p>
+          <button id="withdraw-btn" class="btn primary">Withdraw</button>
+        </div>
+      </div>
+
+      <!-- TRANSFER -->
+      <div id="panel-transfer" class="panel">
+        <h1>Transfer Funds</h1>
+        <p class="panel-sub">Move money between your accounts.</p>
+        <div class="form-card">
+          <div class="field">
+            <label>From</label>
+            <select id="transfer-from">
+              <option value="checking">Checking — •••• 4821</option>
+              <option value="savings">Savings — •••• 9034</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>To</label>
+            <select id="transfer-to">
+              <option value="savings">Savings — •••• 9034</option>
+              <option value="checking">Checking — •••• 4821</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Amount ($)</label>
+            <input id="transfer-amount" type="number" min="0.01" step="0.01" placeholder="0.00" />
+          </div>
+          <p id="transfer-msg" class="status-msg hidden"></p>
+          <button id="transfer-btn" class="btn primary">Transfer</button>
+        </div>
+      </div>
+
+      <!-- HISTORY -->
+      <div id="panel-history" class="panel">
+        <h1>Transaction History</h1>
+        <p class="panel-sub">All activity across your accounts.</p>
+        <div class="filter-row">
+          <select id="history-filter">
+            <option value="all">All Accounts</option>
+            <option value="checking">Checking</option>
+            <option value="savings">Savings</option>
+          </select>
+        </div>
+        <ul id="history-list" class="tx-list full"></ul>
+        <p id="history-empty" class="empty-msg">No transactions yet.</p>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>
